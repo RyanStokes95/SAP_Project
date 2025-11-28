@@ -74,12 +74,6 @@ exports.login = async (req, res) => {
     }
     */
 
-    //Insecure plain text password comparison (vulnerable to SQL injection & sensitive data is exposed) replaces bcrypt
-    if (user.password !== password) {
-      logger.warn('Login failure - bad password', { username });
-      return res.status(401).send('Invalid username or password');
-    }
-
     //Set user session upon successful login
     req.session.user = { id: user.id, username: escapeHtml(user.username) };
     
